@@ -4,7 +4,7 @@ Decision record. Read this and `brief.md` before changing anything. Format rules
 
 | | |
 |---|---|
-| **System version** | 0.1.0 |
+| **System version** | 0.1.1 |
 | **Built on brief** | {{version}} (`brief.md`) |
 | **Token files** | `tokens/laser.tokens.json`, `tokens/laser.dark.tokens.json` |
 | **CSS prefix** | {{none | ls}} |

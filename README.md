@@ -4,7 +4,7 @@
 
 Laser does not hand out a ready-made look. It brings a *method*: it interviews you, writes a project brief you approve, then builds your system one approved phase at a time. The result is a single source of truth for your design decisions (a JSON token file) plus generated CSS, Tailwind v4, TypeScript and Figma-import files, accessibility checks, component code, a showcase page and a written decision log.
 
-> Status: **v0.1.0**, private repository. See [Known limits](#known-limits-v010) for what has and has not been verified.
+> Status: **v0.1.1**, private repository. See [Known limits](#known-limits-v011) for what has and has not been verified.
 
 ---
 
@@ -19,7 +19,7 @@ Laser does not hand out a ready-made look. It brings a *method*: it interviews y
 7. [Run the scripts](#run-the-scripts)
 8. [Tokens in plain words](#tokens-in-plain-words)
 9. [Testing](#testing)
-10. [Known limits (v0.1.0)](#known-limits-v010)
+10. [Known limits (v0.1.1)](#known-limits-v011)
 11. [Roadmap and contributing](#roadmap-and-contributing)
 
 ---
@@ -161,7 +161,7 @@ Laser/                                 repository root
     │       ├── tokens/                master tokens and build/ outputs
     │       └── docs/index.html        showcase page
     └── evals/                         maintainer tests (not shipped in the .skill package)
-        ├── run_checks.py              53 automated checks
+        ├── run_checks.py              63 automated checks
         ├── evals.json                 8 realistic test prompts with expectations
         ├── trigger-tests.json         14 should-trigger and 12 should-not-trigger queries
         ├── README.md                  how to run each kind of test
@@ -272,11 +272,11 @@ py laser\evals\run_checks.py
 python3 laser/evals/run_checks.py
 ```
 
-Expected: `53/53 checks passed`. They cover the skill structure, color math, the worked example (including that committed build files match a fresh build), a fresh system from the starter spec, the audit fixture, and the eval files.
+Expected: `63/63 checks passed`. They cover the skill structure, color math, the worked example (including that committed build files match a fresh build), a fresh system from the starter spec, the audit fixture, the eval files, and P0 security and stability checks.
 
 These checks test code, not behavior. Whether Claude *follows* Laser's instructions is tested by running the prompts in `evals.json` and `trigger-tests.json` with a model and grading the results; see [`laser/evals/README.md`](laser/evals/README.md).
 
-## Known limits (v0.1.0)
+## Known limits (v0.1.1)
 
 Stated plainly so nobody builds on a claim that was never tested.
 

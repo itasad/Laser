@@ -244,6 +244,28 @@ def check_fixture():
     rc, out, _ = run("find_hardcoded.py", os.path.join(EXAMPLE, "docs"), "--min-severity", "critical", "--json")
     check("example showcase page has no critical findings", json.loads(out)["counts"]["critical"] == 0)
 
+    # P0-3: an unrelated :focus-visible rule must NOT suppress focus-removed on another selector
+    with tempfile.TemporaryDirectory() as tmp:
+        bad_css = os.path.join(tmp, "mixed.css")
+        open(bad_css, "w", encoding="utf-8").write(
+            ".link:focus-visible { box-shadow: 0 0 0 2px var(--color-focus-ring); }\n"
+            ".btn:focus { outline: none; }\n"
+        )
+        rc, out, _ = run("find_hardcoded.py", bad_css, "--json")
+        hits = [x for x in json.loads(out)["findings"] if x["rule"] == "focus-removed"]
+        check("focus-removed still fires when only another selector has :focus-visible",
+              rc == 1 and len(hits) == 1 and hits[0]["line"] == 2, str(hits))
+
+        ok_css = os.path.join(tmp, "paired.css")
+        open(ok_css, "w", encoding="utf-8").write(
+            ".btn:focus { outline: none; }\n"
+            ".btn:focus-visible { outline: 2px solid transparent; box-shadow: var(--shadow-focus); }\n"
+        )
+        rc, out, _ = run("find_hardcoded.py", ok_css, "--json")
+        hits = [x for x in json.loads(out)["findings"] if x["rule"] == "focus-removed"]
+        check("focus-removed suppressed only when same selector has :focus-visible replacement",
+              len(hits) == 0, str(hits))
+
 
 # ---------------------------------------------------------------- 6. eval files
 def check_eval_files():
@@ -270,9 +292,70 @@ def check_eval_files():
           not ({(x["query"], x["context"]) for x in pos} & {(x["query"], x["context"]) for x in neg}))
 
 
+# ---------------------------------------------------------------- 7. P0 hardening
+def check_p0_hardening():
+    section("7. P0 security and stability checks")
+    src_tok = os.path.join(EXAMPLE, "tokens", "laser.tokens.json")
+    with tempfile.TemporaryDirectory() as tmp:
+        # P0-1a: unsafe CSS prefix must be rejected without injection or traceback
+        bad_prefix = os.path.join(tmp, "bad_prefix.tokens.json")
+        data = json.load(open(src_tok, encoding="utf-8"))
+        data["$extensions"]["laser"]["prefix"] = "x:0}</style><script>alert(1)</script>/*"
+        json.dump(data, open(bad_prefix, "w", encoding="utf-8"))
+        rc, out, err = run("validate_tokens.py", "--tokens", bad_prefix)
+        check("validator rejects unsafe CSS prefix", rc == 1 and "Traceback" not in err, (out + err)[-200:])
+        rc, out, err = run("build_tokens.py", "--tokens", bad_prefix, "--out", os.path.join(tmp, "b_pref"))
+        check("build fails cleanly on unsafe CSS prefix", rc != 0 and "Traceback" not in err, (out + err)[-200:])
+        doc_pref = os.path.join(tmp, "doc_pref.html")
+        rc, out, err = run("make_docs_page.py", "--tokens", bad_prefix, "--out", doc_pref)
+        check("docs page refuses unsafe CSS prefix", rc != 0 and "Traceback" not in err and not os.path.exists(doc_pref),
+              (out + err)[-200:])
+
+        # P0-1b: unsafe fontFamily must be rejected before reaching <style>
+        bad_font = os.path.join(tmp, "bad_font.tokens.json")
+        data = json.load(open(src_tok, encoding="utf-8"))
+        data["primitive"]["font"]["family"]["body"]["$value"] = ["Inter", "</style><script>alert(1)</script>"]
+        json.dump(data, open(bad_font, "w", encoding="utf-8"))
+        rc, out, err = run("validate_tokens.py", "--tokens", bad_font)
+        check("validator rejects unsafe fontFamily", rc == 1 and "Traceback" not in err, (out + err)[-200:])
+        doc_font = os.path.join(tmp, "doc_font.html")
+        rc, out, err = run("make_docs_page.py", "--tokens", bad_font, "--out", doc_font)
+        check("docs page refuses unsafe fontFamily", rc != 0 and "Traceback" not in err and not os.path.exists(doc_font),
+              (out + err)[-200:])
+
+        # P0-2: nested */ bypass (**//) in description must not break out of JSDoc in tokens.ts
+        bad_desc = os.path.join(tmp, "bad_desc.tokens.json")
+        data = json.load(open(src_tok, encoding="utf-8"))
+        data["semantic"]["color"]["surface"]["$root"]["$description"] = "ok **// export const pwned = 1; /*"
+        json.dump(data, open(bad_desc, "w", encoding="utf-8"))
+        b_desc = os.path.join(tmp, "b_desc")
+        rc, out, err = run("build_tokens.py", "--tokens", bad_desc, "--out", b_desc, "--targets", "ts")
+        ts_text = open(os.path.join(b_desc, "tokens.ts"), encoding="utf-8").read() if rc == 0 else ""
+        check("tokens.ts neutralizes nested */ comment breakout",
+              rc == 0 and "\n  /** ok " in ts_text and "**/" not in ts_text and "*/ export const pwned" not in ts_text,
+              ts_text[:300])
+
+        # P0-4: cyclic $ref without /$value and out-of-range array $ref must return E006 without traceback
+        bad_ref_cycle = os.path.join(tmp, "bad_ref_cycle.tokens.json")
+        data = json.load(open(src_tok, encoding="utf-8"))
+        data["semantic"]["color"]["surface"]["canvas"]["$value"] = {"$ref": "#/semantic/color/surface/canvas"}
+        json.dump(data, open(bad_ref_cycle, "w", encoding="utf-8"))
+        rc, out, err = run("validate_tokens.py", "--tokens", bad_ref_cycle)
+        check("validator catches cyclic $ref without /$value cleanly",
+              rc == 1 and "E006" in out and "Traceback" not in err, (out + err)[-200:])
+
+        bad_ref_idx = os.path.join(tmp, "bad_ref_idx.tokens.json")
+        data = json.load(open(src_tok, encoding="utf-8"))
+        data["semantic"]["font"]["body"]["$value"] = {"$ref": "#/primitive/font/family/body/$value/abc"}
+        json.dump(data, open(bad_ref_idx, "w", encoding="utf-8"))
+        rc, out, err = run("validate_tokens.py", "--tokens", bad_ref_idx)
+        check("validator catches invalid array index in $ref cleanly",
+              rc == 1 and "E006" in out and "Traceback" not in err, (out + err)[-200:])
+
+
 def main():
     print(f"Laser checks ({ROOT})")
-    for fn in (check_structure, check_color, check_example, check_fresh_system, check_fixture, check_eval_files):
+    for fn in (check_structure, check_color, check_example, check_fresh_system, check_fixture, check_eval_files, check_p0_hardening):
         try:
             fn()
         except Exception as e:  # a crashed check is a failed check

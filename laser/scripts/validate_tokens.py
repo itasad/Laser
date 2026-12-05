@@ -85,8 +85,13 @@ def check_value(typ: str, v: Any) -> Optional[str]:
     if typ == "number":
         return None if isinstance(v, (int, float)) and not isinstance(v, bool) else "number must be a JSON number"
     if typ == "fontFamily":
-        ok = isinstance(v, str) or (isinstance(v, list) and v and all(isinstance(x, str) for x in v))
-        return None if ok else "fontFamily must be a string or list of strings"
+        names = [v] if isinstance(v, str) else (v if isinstance(v, list) and v and all(isinstance(x, str) for x in v) else None)
+        if names is None:
+            return "fontFamily must be a string or list of strings"
+        for x in names:
+            if not x.strip() or lt.UNSAFE_FONT_RE.search(x):
+                return f"fontFamily contains unsafe or empty font name {x!r}"
+        return None
     if typ == "fontWeight":
         ok = (isinstance(v, (int, float)) and 1 <= v <= 1000) or v in lt.FONT_WEIGHTS
         return None if ok else "fontWeight must be 1-1000 or a DTCG keyword (e.g. 'semi-bold')"
@@ -210,6 +215,12 @@ def validate(tokens_path: str, dark_path: Optional[str]) -> Report:
         modes["dark"] = lt.TokenSet(lt.overlay_mode(base_tree, dark_tree), "dark")
     meta = (base_tree.get("$extensions") or {}).get(lt.EXT) or {}
     prefix = meta.get("prefix", "")
+    if prefix:
+        try:
+            lt.validate_prefix(prefix)
+        except lt.TokenError as e:
+            rep.add("error", "E002", "$extensions.laser.prefix", str(e), "Use only letters, digits, hyphens, or underscores")
+            prefix = ""
 
     names: Dict[str, str] = {}
     untraced_groups: Dict[str, int] = {}

@@ -36,6 +36,8 @@ import laser_color as lc  # noqa: E402
 EXT = "laser"  # key used inside $extensions
 TIERS = ("primitive", "semantic", "component")
 ALIAS_RE = re.compile(r"^\{([^{}]+)\}$")
+PREFIX_RE = re.compile(r"^[A-Za-z0-9_-]+$")
+UNSAFE_FONT_RE = re.compile(r"[\x00-\x1f\x7f<>{};]|/\*|\*/")
 TYPES = {
     "color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier",
     "number", "strokeStyle", "border", "transition", "shadow", "gradient", "typography",
@@ -286,21 +288,34 @@ class TokenSet:
         return value
 
     def _resolve_pointer(self, pointer: str, stack: Tuple[str, ...]) -> Any:
+        if not isinstance(pointer, str) or not pointer.startswith("#"):
+            raise TokenError(f"Unresolvable $ref: {pointer}")
         parts = [s.replace("~1", "/").replace("~0", "~") for s in pointer.lstrip("#").strip("/").split("/") if s]
         if "$value" in parts:
             idx = parts.index("$value")
             tok_path, rest = ".".join(parts[:idx]), parts[idx + 1:]
             node = self.resolve_token(tok_path, stack)[0]
         else:
+            tok_path = ".".join(parts)
+            if tok_path in self.tokens:
+                return self.resolve_token(tok_path, stack)[0]
             node, rest = self.tree, parts
+        ptr_key = "$ref:#/" + "/".join(parts)
+        if ptr_key in stack:
+            raise TokenError("Circular $ref: " + " -> ".join(stack + (ptr_key,)))
         for seg in rest:
             if isinstance(node, list):
-                node = node[int(seg)]
+                if not seg.isdigit():
+                    raise TokenError(f"Unresolvable $ref: {pointer}")
+                idx_i = int(seg)
+                if idx_i < 0 or idx_i >= len(node):
+                    raise TokenError(f"Unresolvable $ref: {pointer}")
+                node = node[idx_i]
             elif isinstance(node, dict) and seg in node:
                 node = node[seg]
             else:
                 raise TokenError(f"Unresolvable $ref: {pointer}")
-        return self._resolve_value(node, stack)
+        return self._resolve_value(node, stack + (ptr_key,))
 
     def value(self, path: str) -> Any:
         return self.resolve_token(path)[0]
@@ -313,7 +328,16 @@ class TokenSet:
 # Naming
 # ---------------------------------------------------------------------------
 
+def validate_prefix(prefix: str) -> str:
+    if not prefix:
+        return ""
+    if not isinstance(prefix, str) or not PREFIX_RE.fullmatch(prefix):
+        raise TokenError(f"Invalid CSS prefix {prefix!r}: use only letters, digits, hyphens, or underscores.")
+    return prefix
+
+
 def css_name(path: str, prefix: str = "") -> str:
+    prefix = validate_prefix(prefix)
     parts = [p for p in path.split(".") if p != "$root"]
     if parts and parts[0] in ("semantic", "component"):
         parts = parts[1:]
@@ -401,7 +425,13 @@ def _font_family(v: Any) -> str:
     out = []
     for n in names:
         n = str(n)
-        out.append(n if n in GENERIC_FONTS or re.fullmatch(r"[A-Za-z-]+", n) else f'"{n}"')
+        if not n.strip() or UNSAFE_FONT_RE.search(n):
+            raise TokenError(f"Unsafe fontFamily value {n!r}")
+        if n in GENERIC_FONTS or re.fullmatch(r"[A-Za-z-]+", n):
+            out.append(n)
+        else:
+            escaped = n.replace("\\", "\\\\").replace('"', '\\"')
+            out.append(f'"{escaped}"')
     return ", ".join(out)
 
 
