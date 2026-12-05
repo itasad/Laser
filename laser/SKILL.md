@@ -114,6 +114,6 @@ Ask only when the request is vague. When nobody can answer: state the assumption
 - `assets/`: `brief-template.md`, `LASER-template.md`
 - `examples/friendly-violet/`: a complete worked example (brief, spec, LASER.md, tokens). Use it to see the shape of good output; never copy its values into another product
 
-## 9. Honest limits (v0.1.0)
+## 9. Honest limits (v0.1.1)
 
 Figma import of tokens depends on the user's Figma plan and plugins; the generated files follow the stable DTCG format (2025.10), but verify the import path with the user. The scripts check contrast with WCAG 2.x ratios, which is the AA requirement; they do not replace testing with a screen reader or real users. SaaS, marketing and commerce packs are starter depth. Trigger behavior on "any UI work" is deliberately limited to projects that already have Laser files.

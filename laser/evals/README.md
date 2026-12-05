@@ -22,7 +22,7 @@ macOS / Linux:
 python3 evals/run_checks.py
 ```
 
-Expected: `53/53 checks passed`. Run it after any change to a script, a reference file or the example.
+Expected: `63/63 checks passed`. Run it after any change to a script, a reference file or the example.
 
 ## Run the prompt evals
 

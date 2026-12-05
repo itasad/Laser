@@ -106,6 +106,8 @@ def build_page(tokens_path: str, dark_path: Optional[str], existing: Optional[st
     b = bt.Builder(tokens_path, dark_path, None, "oklch")
     res = b.resolved()
     css = b.css()
+    if re.search(r"</style", css, re.I):
+        raise lt.TokenError("Unsafe '</style' sequence in generated CSS")
     meta = lt.root_laser_ext(tokens_path)
     name = meta.get("system", "Design system")
     version = meta.get("version", "0.1.0")

@@ -157,6 +157,96 @@ def literal_px(text: str) -> Optional[float]:
     return float(m.group(1)) * (16 if m.group(2) in ("rem", "em") else 1)
 
 
+def _has_focus_replacement(body: str) -> bool:
+    return bool(re.search(
+        r"(?:box-shadow\s*:(?!\s*(?:none|0)\b)|outline\s*:(?!\s*(?:none|0)\b)[^;}\n]+)",
+        body,
+        re.I,
+    ))
+
+
+def _base_selectors(selector: str) -> List[str]:
+    out: List[str] = []
+    for part in selector.split(","):
+        base = re.sub(r":focus(?:-visible|-within)?\b", "", part).strip()
+        base = re.sub(r"\s+", " ", base)
+        if base:
+            out.append(base)
+    return out
+
+
+def _css_focus_rule_info(text: str) -> Tuple[List[Tuple[int, int, str, str]], set]:
+    """Return (rule_blocks, ok_base_selectors) for a CSS stylesheet.
+
+    Each block is (start_line, end_line, selector, body). ok_base_selectors holds
+    base selectors that declare a :focus-visible replacement rule.
+    """
+    blocks: List[Tuple[int, int, str, str]] = []
+    stack: List[Tuple[str, int, int]] = []  # (header, header_line, body_start_idx)
+    n, i, line = len(text), 0, 1
+    stmt_start, stmt_line = 0, 1
+    in_comment = False
+    quote: Optional[str] = None
+    while i < n:
+        ch = text[i]
+        if ch == "\n":
+            line += 1
+        if in_comment:
+            if ch == "*" and i + 1 < n and text[i + 1] == "/":
+                in_comment = False
+                i += 2
+                continue
+            i += 1
+            continue
+        if quote:
+            if ch == "\\" and i + 1 < n:
+                if text[i + 1] == "\n":
+                    line += 1
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+            i += 1
+            continue
+        if ch == "/" and i + 1 < n and text[i + 1] == "*":
+            in_comment = True
+            i += 2
+            continue
+        if ch in ("'", '"'):
+            quote = ch
+            i += 1
+            continue
+        if ch == "{":
+            header = re.sub(r"/\*.*?\*/", "", text[stmt_start:i], flags=re.S).strip()
+            stack.append((header, line, i + 1))
+            stmt_start, stmt_line = i + 1, line
+        elif ch == "}":
+            if stack:
+                header, hline, body_start = stack.pop()
+                body = text[body_start:i]
+                if header and not header.startswith("@"):
+                    blocks.append((hline, line, header, body))
+            stmt_start, stmt_line = i + 1, line
+        elif ch == ";" and (not stack or stack[-1][0].startswith("@")):
+            stmt_start, stmt_line = i + 1, line
+        i += 1
+    ok_bases = set()
+    for _, _, sel, body in blocks:
+        if ":focus-visible" in sel and _has_focus_replacement(body):
+            ok_bases.update(_base_selectors(sel))
+    return blocks, ok_bases
+
+
+def _css_line_focus_ok(ln: int, blocks: List[Tuple[int, int, str, str]], ok_bases: set) -> bool:
+    for start_ln, end_ln, sel, body in blocks:
+        if start_ln <= ln <= end_ln:
+            if _has_focus_replacement(body):
+                return True
+            bases = set(_base_selectors(sel))
+            return bool(bases) and bases <= ok_bases
+    return False
+
+
 def scan_file(path: str, sug: Suggester) -> List[Dict[str, Any]]:
     try:
         with open(path, "r", encoding="utf-8", errors="replace") as fh:
@@ -167,8 +257,7 @@ def scan_file(path: str, sug: Suggester) -> List[Dict[str, Any]]:
         return []
     ext = os.path.splitext(path)[1].lower()
     kind = "css" if ext in CSS_EXT else "markup"
-    # CSS: any :focus-visible rule that draws a box-shadow or real outline counts as a replacement.
-    css_focus_ok = kind == "css" and bool(re.search(r"focus-visible[^{]*\{[^}]*(box-shadow|outline\s*:\s*(?!none|0))", text))
+    css_blocks, css_ok_bases = _css_focus_rule_info(text) if kind == "css" else ([], set())
     tw_focus_ok = re.compile(r"focus-visible:(?:shadow|ring|outline-(?!none))")
     findings = []
     in_block_comment = False
@@ -195,7 +284,9 @@ def scan_file(path: str, sug: Suggester) -> List[Dict[str, Any]]:
                         continue
                     if kind == "markup" and not re.search(r"['\"`:\s(,\[]$", before or " "):
                         continue
-                if rid == "focus-removed" and (css_focus_ok or (kind == "markup" and tw_focus_ok.search(line))):
+                if rid == "focus-removed" and (
+                        (kind == "css" and _css_line_focus_ok(ln, css_blocks, css_ok_bases))
+                        or (kind == "markup" and tw_focus_ok.search(line))):
                     continue
                 suggestion = None
                 if rid in ("color-hex", "color-function"):
