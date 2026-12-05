@@ -1,0 +1,50 @@
+{
+  "system": {"name": "Pebble", "version": "0.1.0", "prefix": ""},
+  "color": {
+    "brand": {"seed": "#6D4AFF", "anchor": true},
+    "accent": null,
+    "neutral": {"tint": "brand", "chroma": 0.012},
+    "status": {"success": null, "warning": null, "danger": null, "info": null}
+  },
+  "typography": {
+    "families": {
+      "body": ["Inter", "system-ui", "sans-serif"],
+      "heading": ["Inter", "system-ui", "sans-serif"],
+      "mono": ["JetBrains Mono", "ui-monospace", "monospace"]
+    },
+    "baseSize": 16,
+    "ratio": 1.2,
+    "weights": {"regular": 400, "medium": 500, "semibold": 600, "bold": 700}
+  },
+  "space": {"base": 4},
+  "density": "comfortable",
+  "radius": {"control": 6, "container": 12, "dialog": 16},
+  "elevation": "soft",
+  "motion": "spring",
+  "focus": {"style": "glow", "color": "brand", "width": 2, "offset": 2},
+  "themes": ["light", "dark"],
+  "defaultTheme": "light",
+  "components": ["button", "input", "card"],
+  "trace": {
+    "primitive.color.brand": {"decision": "D-003", "brief": ["BRD-1", "BRD-4"]},
+    "primitive.color.neutral": {"decision": "D-003", "brief": ["BRD-1"]},
+    "semantic.color": {"decision": "D-003", "brief": ["BRD-1", "TEC-5"]},
+    "semantic.typography": {"decision": "D-004", "brief": ["AUD-1", "AUD-2"]},
+    "semantic.text": {"decision": "D-004", "brief": ["AUD-1"]},
+    "semantic.font": {"decision": "D-004", "brief": ["BRD-1"]},
+    "semantic.font-weight": {"decision": "D-004", "brief": ["BRD-1"]},
+    "semantic.leading": {"decision": "D-004", "brief": ["AUD-2"]},
+    "semantic.space": {"decision": "D-005", "brief": ["AUD-2"]},
+    "semantic.spacing": {"decision": "D-005", "brief": ["AUD-2"]},
+    "semantic.size": {"decision": "D-005", "brief": ["AUD-2", "TEC-5"]},
+    "semantic.radius": {"decision": "D-006", "brief": ["BRD-1", "BRD-2"]},
+    "semantic.shadow": {"decision": "D-007", "brief": ["BRD-5", "TEC-5"]},
+    "semantic.duration": {"decision": "D-008", "brief": ["BRD-1"]},
+    "semantic.ease": {"decision": "D-008", "brief": ["BRD-1", "BRD-5"]},
+    "semantic.z": {"decision": "D-005", "brief": ["TEC-1"]},
+    "semantic.breakpoint": {"decision": "D-005", "brief": ["AUD-2"]},
+    "component.button": {"decision": "D-009", "brief": ["TASK-1"]},
+    "component.input": {"decision": "D-009", "brief": ["TASK-1"]},
+    "component.card": {"decision": "D-009", "brief": ["TASK-2"]}
+  }
+}

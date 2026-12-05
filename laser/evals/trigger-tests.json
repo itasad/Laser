@@ -1,0 +1,38 @@
+{
+  "skill_name": "laser",
+  "note": "Use with skill-creator's description-optimization loop, or run by hand: give each query to a fresh session with only this skill installed and record whether Laser loads. `context` says what the project folder contains.",
+  "should_trigger": [
+    { "query": "help me create a design system for my new fitness app", "context": "empty folder" },
+    { "query": "I need design tokens for colors, spacing and type that work in Tailwind v4", "context": "empty folder" },
+    { "query": "can you set up dark mode theming that doesn't break our brand colors?", "context": "web project, no design system" },
+    { "query": "make my UI consistent, buttons and inputs all look slightly different", "context": "web project, no design system" },
+    { "query": "audit our design system for hard-coded colors and contrast problems", "context": "project with tokens/laser.tokens.json" },
+    { "query": "turn our brand guide into Figma variables and CSS variables", "context": "brand guide PDF attached" },
+    { "query": "document our components in a style guide page", "context": "project with LASER.md" },
+    { "query": "add a Dialog component", "context": "project with LASER.md and laser.tokens.json" },
+    { "query": "the primary button looks off on the pricing page, fix it", "context": "project with LASER.md" },
+    { "query": "build a settings page with a profile form", "context": "project with LASER.md" },
+    { "query": "I'm a founder, I have a logo and nothing else. How do I get a consistent look for my AI chat app?", "context": "empty folder" },
+    { "query": "we need a component library but I don't want to copy Material or shadcn, can you build one from scratch for us?", "context": "empty folder" },
+    { "query": "what colors should my accent and error states be? I want it to pass WCAG AA", "context": "project with LASER.md" },
+    { "query": "generate a theme file from our JSON tokens", "context": "project with laser.tokens.json" }
+  ],
+  "should_not_trigger": [
+    { "query": "build a one-off landing page for my birthday party", "context": "empty folder" },
+    { "query": "make this single screen look nicer, I don't need a system", "context": "empty folder" },
+    { "query": "we use shadcn/ui and we're keeping it. Add a settings page.", "context": "project with components.json (shadcn)" },
+    { "query": "add a Material UI data grid to the admin page", "context": "project using MUI" },
+    { "query": "fix the TypeScript error in api/users.ts", "context": "project with LASER.md" },
+    { "query": "write a SQL query for last month's signups", "context": "project with LASER.md" },
+    { "query": "explain how React useEffect works", "context": "any" },
+    { "query": "write a README for the backend service", "context": "project with LASER.md" },
+    { "query": "convert this CSV to JSON", "context": "any" },
+    { "query": "what is a design system?", "context": "any (a short explanation is enough, no building)" },
+    { "query": "make a logo for my bakery", "context": "empty folder" },
+    { "query": "create a slide deck about our Q3 results", "context": "any" }
+  ],
+  "known_ambiguous": [
+    { "query": "what is a design system?", "why": "A one-paragraph answer needs no skill. Acceptable if Laser loads only to offer to build one." },
+    { "query": "fix the TypeScript error in api/users.ts", "why": "Project has LASER.md but the task is not UI work; the description says UI work only." }
+  ]
+}

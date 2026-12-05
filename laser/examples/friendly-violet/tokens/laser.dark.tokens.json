@@ -1,0 +1,254 @@
+{
+  "$description": "Dark theme: only values that differ from laser.tokens.json.",
+  "semantic": {
+    "color": {
+      "surface": {
+        "canvas": {
+          "$value": "{primitive.color.neutral.950}"
+        },
+        "$root": {
+          "$value": "{primitive.color.neutral.900}"
+        },
+        "raised": {
+          "$value": "{primitive.color.neutral.800}"
+        },
+        "sunken": {
+          "$value": "{primitive.color.neutral.1000}"
+        },
+        "overlay": {
+          "$value": "{primitive.color.neutral.800}"
+        },
+        "inverse": {
+          "$value": "{primitive.color.neutral.50}"
+        }
+      },
+      "content": {
+        "$root": {
+          "$value": "{primitive.color.neutral.50}"
+        },
+        "secondary": {
+          "$value": "{primitive.color.neutral.200}"
+        },
+        "muted": {
+          "$value": "{primitive.color.neutral.300}"
+        },
+        "disabled": {
+          "$value": "{primitive.color.neutral.600}"
+        },
+        "inverse": {
+          "$value": "{primitive.color.neutral.950}"
+        },
+        "on-action": {
+          "$value": "{primitive.color.neutral.950}"
+        },
+        "on-danger": {
+          "$value": "{primitive.color.neutral.950}"
+        },
+        "link": {
+          "$value": "{primitive.color.brand.300}"
+        },
+        "link-hover": {
+          "$value": "{primitive.color.brand.200}"
+        }
+      },
+      "line": {
+        "$root": {
+          "$value": "{primitive.color.neutral.700}"
+        },
+        "subtle": {
+          "$value": "{primitive.color.neutral.800}"
+        },
+        "strong": {
+          "$value": "{primitive.color.neutral.400}"
+        }
+      },
+      "action": {
+        "primary": {
+          "$root": {
+            "$value": "{primitive.color.brand.400}"
+          },
+          "hover": {
+            "$value": "{primitive.color.brand.300}"
+          },
+          "active": {
+            "$value": "{primitive.color.brand.200}"
+          },
+          "subtle": {
+            "$value": "{primitive.color.brand.950}"
+          },
+          "subtle-hover": {
+            "$value": "{primitive.color.brand.900}"
+          }
+        },
+        "secondary": {
+          "$root": {
+            "$value": "{primitive.color.neutral.800}"
+          },
+          "hover": {
+            "$value": "{primitive.color.neutral.700}"
+          },
+          "active": {
+            "$value": "{primitive.color.neutral.600}"
+          }
+        },
+        "danger": {
+          "$root": {
+            "$value": "{primitive.color.danger.400}"
+          },
+          "hover": {
+            "$value": "{primitive.color.danger.300}"
+          },
+          "active": {
+            "$value": "{primitive.color.danger.200}"
+          }
+        }
+      },
+      "status": {
+        "success": {
+          "fg": {
+            "$value": "{primitive.color.success.300}"
+          },
+          "bg": {
+            "$value": "{primitive.color.success.950}"
+          },
+          "line": {
+            "$value": "{primitive.color.success.800}"
+          }
+        },
+        "warning": {
+          "fg": {
+            "$value": "{primitive.color.warning.300}"
+          },
+          "bg": {
+            "$value": "{primitive.color.warning.950}"
+          },
+          "line": {
+            "$value": "{primitive.color.warning.800}"
+          }
+        },
+        "danger": {
+          "fg": {
+            "$value": "{primitive.color.danger.300}"
+          },
+          "bg": {
+            "$value": "{primitive.color.danger.950}"
+          },
+          "line": {
+            "$value": "{primitive.color.danger.800}"
+          }
+        },
+        "info": {
+          "fg": {
+            "$value": "{primitive.color.info.300}"
+          },
+          "bg": {
+            "$value": "{primitive.color.info.950}"
+          },
+          "line": {
+            "$value": "{primitive.color.info.800}"
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "$value": "{primitive.color.brand.400}"
+        },
+        "glow": {
+          "$value": "{primitive.color.alpha.brand-400-glow}"
+        }
+      },
+      "highlight": {
+        "$value": "{primitive.color.brand.900}"
+      },
+      "scrim": {
+        "$value": "{primitive.color.alpha.shadow-60}"
+      }
+    },
+    "shadow": {
+      "raised": {
+        "$value": [
+          {
+            "color": "{primitive.color.alpha.shadow-40}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": "{primitive.color.alpha.shadow-24}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ]
+      },
+      "overlay": {
+        "$value": [
+          {
+            "color": "{primitive.color.alpha.shadow-40}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 12,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": "{primitive.color.alpha.shadow-60}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 16,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 40,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

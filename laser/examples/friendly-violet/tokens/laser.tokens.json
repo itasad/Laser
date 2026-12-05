@@ -1,0 +1,2843 @@
+{
+  "$description": "Pebble design tokens (Laser). Master source: edit here, then run build_tokens.py.",
+  "primitive": {
+    "$description": "Tier 1: raw values. Never referenced by component code.",
+    "color": {
+      "$type": "color",
+      "$description": "Raw color scales. Never use directly in components; alias them from semantic tokens.",
+      "brand": {
+        "50": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.975,
+              0.0122,
+              283.66
+            ],
+            "hex": "#f5f6ff"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.945,
+              0.0271,
+              283.66
+            ],
+            "hex": "#eaebff"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.89,
+              0.0553,
+              283.66
+            ],
+            "hex": "#d5d7ff"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.82,
+              0.0931,
+              283.66
+            ],
+            "hex": "#bcbdff"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.73,
+              0.1449,
+              283.66
+            ],
+            "hex": "#9d9aff"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.64,
+              0.2003,
+              283.66
+            ],
+            "hex": "#8173ff"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5619,
+              0.2512,
+              283.66
+            ],
+            "hex": "#6d4aff"
+          },
+          "$description": "Exact brand seed color."
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.47,
+              0.2311,
+              283.66
+            ],
+            "hex": "#552fd4"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.39,
+              0.201,
+              283.66
+            ],
+            "hex": "#411ea9"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.31,
+              0.1658,
+              283.66
+            ],
+            "hex": "#2e0f7e"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.235,
+              0.1306,
+              283.66
+            ],
+            "hex": "#1d0457"
+          }
+        },
+        "$extensions": {
+          "laser": {
+            "decision": "D-003",
+            "brief": [
+              "BRD-1",
+              "BRD-4"
+            ]
+          }
+        }
+      },
+      "neutral": {
+        "0": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "hex": "#ffffff"
+          }
+        },
+        "50": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.975,
+              0.008,
+              283.66
+            ],
+            "hex": "#f6f6fc"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.945,
+              0.0093,
+              283.66
+            ],
+            "hex": "#ececf3"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.89,
+              0.0104,
+              283.66
+            ],
+            "hex": "#d9dae2"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.82,
+              0.0113,
+              283.66
+            ],
+            "hex": "#c3c3cb"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.73,
+              0.0118,
+              283.66
+            ],
+            "hex": "#a6a7af"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.64,
+              0.012,
+              283.66
+            ],
+            "hex": "#8b8b93"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.555,
+              0.0118,
+              283.66
+            ],
+            "hex": "#72727a"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.47,
+              0.0113,
+              283.66
+            ],
+            "hex": "#5a5a61"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.39,
+              0.0104,
+              283.66
+            ],
+            "hex": "#44444b"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.31,
+              0.0093,
+              283.66
+            ],
+            "hex": "#303035"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.235,
+              0.008,
+              283.66
+            ],
+            "hex": "#1d1e22"
+          }
+        },
+        "1000": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.16,
+              0.0072,
+              283.66
+            ],
+            "hex": "#0d0d10"
+          }
+        },
+        "$extensions": {
+          "laser": {
+            "decision": "D-003",
+            "brief": [
+              "BRD-1"
+            ]
+          }
+        }
+      },
+      "success": {
+        "50": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.975,
+              0.0204,
+              150.0
+            ],
+            "hex": "#eefbf0"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.945,
+              0.0408,
+              150.0
+            ],
+            "hex": "#daf5df"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.89,
+              0.0765,
+              150.0
+            ],
+            "hex": "#b7eac0"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.82,
+              0.1156,
+              150.0
+            ],
+            "hex": "#8cd99c"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.73,
+              0.1496,
+              150.0
+            ],
+            "hex": "#57c173"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.64,
+              0.17,
+              150.0
+            ],
+            "hex": "#17a750"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.555,
+              0.1529,
+              150.0
+            ],
+            "hex": "#008a3e"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.47,
+              0.1294,
+              150.0
+            ],
+            "hex": "#006e30"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.39,
+              0.1074,
+              150.0
+            ],
+            "hex": "#005423"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.31,
+              0.0854,
+              150.0
+            ],
+            "hex": "#003c17"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.235,
+              0.0648,
+              150.0
+            ],
+            "hex": "#00260c"
+          }
+        }
+      },
+      "warning": {
+        "50": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.975,
+              0.0181,
+              70.0
+            ],
+            "hex": "#fff5ea"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.945,
+              0.0404,
+              70.0
+            ],
+            "hex": "#ffe9d0"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.89,
+              0.0765,
+              70.0
+            ],
+            "hex": "#fcd3a4"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.82,
+              0.1156,
+              70.0
+            ],
+            "hex": "#f4b76d"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.73,
+              0.1496,
+              70.0
+            ],
+            "hex": "#e29421"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.64,
+              0.1386,
+              70.0
+            ],
+            "hex": "#c17a00"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.555,
+              0.1202,
+              70.0
+            ],
+            "hex": "#9f6400"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.47,
+              0.1018,
+              70.0
+            ],
+            "hex": "#7e4f00"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.39,
+              0.0845,
+              70.0
+            ],
+            "hex": "#613b00"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.31,
+              0.0672,
+              70.0
+            ],
+            "hex": "#452900"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.235,
+              0.051,
+              70.0
+            ],
+            "hex": "#2d1900"
+          }
+        }
+      },
+      "danger": {
+        "50": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.975,
+              0.0122,
+              27.0
+            ],
+            "hex": "#fff4f2"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.945,
+              0.0275,
+              27.0
+            ],
+            "hex": "#ffe6e3"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.89,
+              0.0578,
+              27.0
+            ],
+            "hex": "#ffcdc6"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.82,
+              0.101,
+              27.0
+            ],
+            "hex": "#ffaba1"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.73,
+              0.1663,
+              27.0
+            ],
+            "hex": "#ff786d"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.64,
+              0.21,
+              27.0
+            ],
+            "hex": "#f1453f"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.555,
+              0.21,
+              27.0
+            ],
+            "hex": "#d22023"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.47,
+              0.1916,
+              27.0
+            ],
+            "hex": "#ad0010"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.39,
+              0.159,
+              27.0
+            ],
+            "hex": "#86000a"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.31,
+              0.1264,
+              27.0
+            ],
+            "hex": "#610005"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.235,
+              0.0958,
+              27.0
+            ],
+            "hex": "#410002"
+          }
+        }
+      },
+      "info": {
+        "50": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.975,
+              0.0127,
+              245.0
+            ],
+            "hex": "#f0f8ff"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.945,
+              0.0282,
+              245.0
+            ],
+            "hex": "#deefff"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.89,
+              0.0576,
+              245.0
+            ],
+            "hex": "#bce0ff"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.82,
+              0.0967,
+              245.0
+            ],
+            "hex": "#8ecbff"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.73,
+              0.1408,
+              245.0
+            ],
+            "hex": "#50affa"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.64,
+              0.16,
+              245.0
+            ],
+            "hex": "#0593e6"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.555,
+              0.1397,
+              245.0
+            ],
+            "hex": "#0078be"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.47,
+              0.1183,
+              245.0
+            ],
+            "hex": "#005f98"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.39,
+              0.0982,
+              245.0
+            ],
+            "hex": "#004975"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.31,
+              0.0781,
+              245.0
+            ],
+            "hex": "#003355"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.235,
+              0.0592,
+              245.0
+            ],
+            "hex": "#002038"
+          }
+        }
+      },
+      "alpha": {
+        "$description": "Translucent colors for shadows, scrims and glows.",
+        "shadow-0": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0,
+            "hex": "#000000"
+          }
+        },
+        "shadow-4": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.16,
+              0.0072,
+              283.66
+            ],
+            "hex": "#0d0d10",
+            "alpha": 0.04
+          }
+        },
+        "shadow-8": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.16,
+              0.0072,
+              283.66
+            ],
+            "hex": "#0d0d10",
+            "alpha": 0.08
+          }
+        },
+        "shadow-12": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.16,
+              0.0072,
+              283.66
+            ],
+            "hex": "#0d0d10",
+            "alpha": 0.12
+          }
+        },
+        "shadow-16": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.16,
+              0.0072,
+              283.66
+            ],
+            "hex": "#0d0d10",
+            "alpha": 0.16
+          }
+        },
+        "shadow-24": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.16,
+              0.0072,
+              283.66
+            ],
+            "hex": "#0d0d10",
+            "alpha": 0.24
+          }
+        },
+        "shadow-40": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.16,
+              0.0072,
+              283.66
+            ],
+            "hex": "#0d0d10",
+            "alpha": 0.4
+          }
+        },
+        "shadow-60": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.16,
+              0.0072,
+              283.66
+            ],
+            "hex": "#0d0d10",
+            "alpha": 0.6
+          }
+        },
+        "brand-500-glow": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.64,
+              0.2003,
+              283.66
+            ],
+            "hex": "#8173ff",
+            "alpha": 0.4
+          }
+        },
+        "brand-400-glow": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.73,
+              0.1449,
+              283.66
+            ],
+            "hex": "#9d9aff",
+            "alpha": 0.5
+          }
+        }
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "$description": "Spacing scale, multiples of a 4px base. Names are multiples (1-5 = 1.5x).",
+      "0": {
+        "$value": {
+          "value": 0.0,
+          "unit": "rem"
+        }
+      },
+      "0-5": {
+        "$value": {
+          "value": 0.125,
+          "unit": "rem"
+        }
+      },
+      "1": {
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        }
+      },
+      "1-5": {
+        "$value": {
+          "value": 0.375,
+          "unit": "rem"
+        }
+      },
+      "2": {
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      },
+      "2-5": {
+        "$value": {
+          "value": 0.625,
+          "unit": "rem"
+        }
+      },
+      "3": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        }
+      },
+      "4": {
+        "$value": {
+          "value": 1.0,
+          "unit": "rem"
+        }
+      },
+      "5": {
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        }
+      },
+      "6": {
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        }
+      },
+      "8": {
+        "$value": {
+          "value": 2.0,
+          "unit": "rem"
+        }
+      },
+      "10": {
+        "$value": {
+          "value": 2.5,
+          "unit": "rem"
+        }
+      },
+      "12": {
+        "$value": {
+          "value": 3.0,
+          "unit": "rem"
+        }
+      },
+      "14": {
+        "$value": {
+          "value": 3.5,
+          "unit": "rem"
+        }
+      },
+      "16": {
+        "$value": {
+          "value": 4.0,
+          "unit": "rem"
+        }
+      },
+      "20": {
+        "$value": {
+          "value": 5.0,
+          "unit": "rem"
+        }
+      },
+      "24": {
+        "$value": {
+          "value": 6.0,
+          "unit": "rem"
+        }
+      },
+      "32": {
+        "$value": {
+          "value": 8.0,
+          "unit": "rem"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$description": "Corner radius scale in px.",
+      "0": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "2": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "4": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "6": {
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
+      },
+      "8": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "12": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "16": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "24": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "full": {
+        "$value": {
+          "value": 9999,
+          "unit": "px"
+        }
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$description": "Fixed sizes (control heights, touch targets) in px.",
+      "24": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "32": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "40": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "44": {
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "48": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "body": {
+          "$value": [
+            "Inter",
+            "system-ui",
+            "sans-serif"
+          ]
+        },
+        "heading": {
+          "$value": [
+            "Inter",
+            "system-ui",
+            "sans-serif"
+          ]
+        },
+        "mono": {
+          "$value": [
+            "JetBrains Mono",
+            "ui-monospace",
+            "monospace"
+          ]
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "400": {
+          "$value": 400
+        },
+        "500": {
+          "$value": 500
+        },
+        "600": {
+          "$value": 600
+        },
+        "700": {
+          "$value": 700
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$description": "Type scale: base 16px, ratio 1.2. In rem so text follows the user's browser font size.",
+        "12": {
+          "$value": {
+            "value": 0.75,
+            "unit": "rem"
+          }
+        },
+        "13": {
+          "$value": {
+            "value": 0.8125,
+            "unit": "rem"
+          }
+        },
+        "16": {
+          "$value": {
+            "value": 1.0,
+            "unit": "rem"
+          }
+        },
+        "19": {
+          "$value": {
+            "value": 1.1875,
+            "unit": "rem"
+          }
+        },
+        "23": {
+          "$value": {
+            "value": 1.4375,
+            "unit": "rem"
+          }
+        },
+        "28": {
+          "$value": {
+            "value": 1.75,
+            "unit": "rem"
+          }
+        },
+        "33": {
+          "$value": {
+            "value": 2.0625,
+            "unit": "rem"
+          }
+        },
+        "40": {
+          "$value": {
+            "value": 2.5,
+            "unit": "rem"
+          }
+        },
+        "48": {
+          "$value": {
+            "value": 3.0,
+            "unit": "rem"
+          }
+        }
+      }
+    },
+    "line-height": {
+      "$type": "number",
+      "$description": "Unitless line heights (x100 in the name).",
+      "115": {
+        "$value": 1.15
+      },
+      "130": {
+        "$value": 1.3
+      },
+      "150": {
+        "$value": 1.5
+      },
+      "165": {
+        "$value": 1.65
+      }
+    },
+    "duration": {
+      "$type": "duration",
+      "0": {
+        "$value": {
+          "value": 0,
+          "unit": "ms"
+        }
+      },
+      "50": {
+        "$value": {
+          "value": 50,
+          "unit": "ms"
+        }
+      },
+      "100": {
+        "$value": {
+          "value": 100,
+          "unit": "ms"
+        }
+      },
+      "150": {
+        "$value": {
+          "value": 150,
+          "unit": "ms"
+        }
+      },
+      "200": {
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      },
+      "250": {
+        "$value": {
+          "value": 250,
+          "unit": "ms"
+        }
+      },
+      "300": {
+        "$value": {
+          "value": 300,
+          "unit": "ms"
+        }
+      },
+      "400": {
+        "$value": {
+          "value": 400,
+          "unit": "ms"
+        }
+      },
+      "500": {
+        "$value": {
+          "value": 500,
+          "unit": "ms"
+        }
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "linear": {
+        "$value": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "standard": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "decelerate": {
+        "$value": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "accelerate": {
+        "$value": [
+          0.3,
+          0,
+          1,
+          1
+        ]
+      },
+      "spring": {
+        "$value": [
+          0.34,
+          1.56,
+          0.64,
+          1
+        ]
+      },
+      "spring-soft": {
+        "$value": [
+          0.34,
+          1.25,
+          0.64,
+          1
+        ]
+      }
+    }
+  },
+  "semantic": {
+    "$description": "Tier 2: values by job (surface, content, action...). What product code uses.",
+    "color": {
+      "$type": "color",
+      "$description": "Colors by job, not by hue. Components use these (or component tokens), never primitives.",
+      "surface": {
+        "canvas": {
+          "$value": "{primitive.color.neutral.50}"
+        },
+        "$root": {
+          "$value": "{primitive.color.neutral.0}"
+        },
+        "raised": {
+          "$value": "{primitive.color.neutral.0}"
+        },
+        "sunken": {
+          "$value": "{primitive.color.neutral.100}"
+        },
+        "overlay": {
+          "$value": "{primitive.color.neutral.0}"
+        },
+        "inverse": {
+          "$value": "{primitive.color.neutral.900}"
+        }
+      },
+      "content": {
+        "$root": {
+          "$value": "{primitive.color.neutral.900}"
+        },
+        "secondary": {
+          "$value": "{primitive.color.neutral.800}"
+        },
+        "muted": {
+          "$value": "{primitive.color.neutral.700}"
+        },
+        "disabled": {
+          "$value": "{primitive.color.neutral.400}"
+        },
+        "inverse": {
+          "$value": "{primitive.color.neutral.0}"
+        },
+        "on-action": {
+          "$value": "{primitive.color.neutral.0}"
+        },
+        "on-danger": {
+          "$value": "{primitive.color.neutral.0}"
+        },
+        "link": {
+          "$value": "{primitive.color.brand.600}"
+        },
+        "link-hover": {
+          "$value": "{primitive.color.brand.700}"
+        }
+      },
+      "line": {
+        "$root": {
+          "$value": "{primitive.color.neutral.200}"
+        },
+        "subtle": {
+          "$value": "{primitive.color.neutral.100}"
+        },
+        "strong": {
+          "$value": "{primitive.color.neutral.500}"
+        }
+      },
+      "action": {
+        "primary": {
+          "$root": {
+            "$value": "{primitive.color.brand.600}"
+          },
+          "hover": {
+            "$value": "{primitive.color.brand.700}"
+          },
+          "active": {
+            "$value": "{primitive.color.brand.800}"
+          },
+          "subtle": {
+            "$value": "{primitive.color.brand.50}"
+          },
+          "subtle-hover": {
+            "$value": "{primitive.color.brand.100}"
+          }
+        },
+        "secondary": {
+          "$root": {
+            "$value": "{primitive.color.neutral.100}"
+          },
+          "hover": {
+            "$value": "{primitive.color.neutral.200}"
+          },
+          "active": {
+            "$value": "{primitive.color.neutral.300}"
+          }
+        },
+        "danger": {
+          "$root": {
+            "$value": "{primitive.color.danger.600}"
+          },
+          "hover": {
+            "$value": "{primitive.color.danger.700}"
+          },
+          "active": {
+            "$value": "{primitive.color.danger.800}"
+          }
+        }
+      },
+      "status": {
+        "success": {
+          "fg": {
+            "$value": "{primitive.color.success.700}"
+          },
+          "bg": {
+            "$value": "{primitive.color.success.50}"
+          },
+          "line": {
+            "$value": "{primitive.color.success.200}"
+          }
+        },
+        "warning": {
+          "fg": {
+            "$value": "{primitive.color.warning.700}"
+          },
+          "bg": {
+            "$value": "{primitive.color.warning.50}"
+          },
+          "line": {
+            "$value": "{primitive.color.warning.200}"
+          }
+        },
+        "danger": {
+          "fg": {
+            "$value": "{primitive.color.danger.700}"
+          },
+          "bg": {
+            "$value": "{primitive.color.danger.50}"
+          },
+          "line": {
+            "$value": "{primitive.color.danger.200}"
+          }
+        },
+        "info": {
+          "fg": {
+            "$value": "{primitive.color.info.700}"
+          },
+          "bg": {
+            "$value": "{primitive.color.info.50}"
+          },
+          "line": {
+            "$value": "{primitive.color.info.200}"
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "$value": "{primitive.color.brand.500}"
+        },
+        "glow": {
+          "$value": "{primitive.color.alpha.brand-500-glow}"
+        }
+      },
+      "highlight": {
+        "$value": "{primitive.color.brand.100}"
+      },
+      "scrim": {
+        "$value": "{primitive.color.alpha.shadow-40}"
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-003",
+          "brief": [
+            "BRD-1",
+            "TEC-5"
+          ]
+        }
+      }
+    },
+    "spacing": {
+      "$type": "dimension",
+      "$description": "Base unit for Tailwind's numeric spacing utilities (p-4 = 4 x base).",
+      "$root": {
+        "$value": "{primitive.space.1}"
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-005",
+          "brief": [
+            "AUD-2"
+          ]
+        }
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "$description": "Spacing by job. inset = padding inside, stack = vertical gaps, inline = horizontal gaps, section = between page sections.",
+      "inset": {
+        "xs": {
+          "$value": "{primitive.space.1}"
+        },
+        "sm": {
+          "$value": "{primitive.space.2}"
+        },
+        "md": {
+          "$value": "{primitive.space.4}"
+        },
+        "lg": {
+          "$value": "{primitive.space.6}"
+        },
+        "xl": {
+          "$value": "{primitive.space.8}"
+        }
+      },
+      "stack": {
+        "xs": {
+          "$value": "{primitive.space.1}"
+        },
+        "sm": {
+          "$value": "{primitive.space.2}"
+        },
+        "md": {
+          "$value": "{primitive.space.4}"
+        },
+        "lg": {
+          "$value": "{primitive.space.6}"
+        },
+        "xl": {
+          "$value": "{primitive.space.8}"
+        },
+        "2xl": {
+          "$value": "{primitive.space.12}"
+        }
+      },
+      "inline": {
+        "xs": {
+          "$value": "{primitive.space.1}"
+        },
+        "sm": {
+          "$value": "{primitive.space.2}"
+        },
+        "md": {
+          "$value": "{primitive.space.3}"
+        },
+        "lg": {
+          "$value": "{primitive.space.4}"
+        }
+      },
+      "section": {
+        "sm": {
+          "$value": "{primitive.space.12}"
+        },
+        "md": {
+          "$value": "{primitive.space.16}"
+        },
+        "lg": {
+          "$value": "{primitive.space.24}"
+        }
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-005",
+          "brief": [
+            "AUD-2"
+          ]
+        }
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "control": {
+        "sm": {
+          "$value": "{primitive.size.32}"
+        },
+        "md": {
+          "$value": "{primitive.size.40}"
+        },
+        "lg": {
+          "$value": "{primitive.size.48}"
+        }
+      },
+      "touch-min": {
+        "$value": "{primitive.size.24}",
+        "$description": "WCAG 2.2 AA 2.5.8 minimum target (24x24 CSS px)."
+      },
+      "touch-comfortable": {
+        "$value": "{primitive.size.44}",
+        "$description": "Recommended target for touch-first screens."
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-005",
+          "brief": [
+            "AUD-2",
+            "TEC-5"
+          ]
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "control": {
+        "$value": "{primitive.radius.6}",
+        "$description": "Buttons, inputs, chips: small interactive parts."
+      },
+      "container": {
+        "$value": "{primitive.radius.12}",
+        "$description": "Cards, panels, popovers."
+      },
+      "dialog": {
+        "$value": "{primitive.radius.16}",
+        "$description": "Modals and sheets."
+      },
+      "pill": {
+        "$value": "{primitive.radius.full}"
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-006",
+          "brief": [
+            "BRD-1",
+            "BRD-2"
+          ]
+        }
+      }
+    },
+    "font": {
+      "$type": "fontFamily",
+      "body": {
+        "$value": "{primitive.font.family.body}"
+      },
+      "heading": {
+        "$value": "{primitive.font.family.heading}"
+      },
+      "mono": {
+        "$value": "{primitive.font.family.mono}"
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-004",
+          "brief": [
+            "BRD-1"
+          ]
+        }
+      }
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": "{primitive.font.weight.400}"
+      },
+      "medium": {
+        "$value": "{primitive.font.weight.500}"
+      },
+      "semibold": {
+        "$value": "{primitive.font.weight.600}"
+      },
+      "bold": {
+        "$value": "{primitive.font.weight.700}"
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-004",
+          "brief": [
+            "BRD-1"
+          ]
+        }
+      }
+    },
+    "text": {
+      "$type": "dimension",
+      "$description": "Font sizes. Tailwind: text-sm, text-lg...",
+      "xs": {
+        "$value": "{primitive.font.size.12}"
+      },
+      "sm": {
+        "$value": "{primitive.font.size.13}"
+      },
+      "base": {
+        "$value": "{primitive.font.size.16}"
+      },
+      "lg": {
+        "$value": "{primitive.font.size.19}"
+      },
+      "xl": {
+        "$value": "{primitive.font.size.23}"
+      },
+      "2xl": {
+        "$value": "{primitive.font.size.28}"
+      },
+      "3xl": {
+        "$value": "{primitive.font.size.33}"
+      },
+      "4xl": {
+        "$value": "{primitive.font.size.40}"
+      },
+      "5xl": {
+        "$value": "{primitive.font.size.48}"
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-004",
+          "brief": [
+            "AUD-1"
+          ]
+        }
+      }
+    },
+    "leading": {
+      "$type": "number",
+      "tight": {
+        "$value": "{primitive.line-height.115}"
+      },
+      "snug": {
+        "$value": "{primitive.line-height.130}"
+      },
+      "normal": {
+        "$value": "{primitive.line-height.150}"
+      },
+      "relaxed": {
+        "$value": "{primitive.line-height.165}"
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-004",
+          "brief": [
+            "AUD-2"
+          ]
+        }
+      }
+    },
+    "typography": {
+      "$type": "typography",
+      "$description": "Complete text styles. CSS: font: var(--typography-body). Tailwind: type-body.",
+      "display": {
+        "$value": {
+          "fontFamily": "{semantic.font.heading}",
+          "fontSize": "{semantic.text.5xl}",
+          "fontWeight": "{semantic.font-weight.bold}",
+          "lineHeight": "{semantic.leading.tight}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "heading-1": {
+        "$value": {
+          "fontFamily": "{semantic.font.heading}",
+          "fontSize": "{semantic.text.4xl}",
+          "fontWeight": "{semantic.font-weight.bold}",
+          "lineHeight": "{semantic.leading.tight}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "heading-2": {
+        "$value": {
+          "fontFamily": "{semantic.font.heading}",
+          "fontSize": "{semantic.text.3xl}",
+          "fontWeight": "{semantic.font-weight.semibold}",
+          "lineHeight": "{semantic.leading.tight}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "heading-3": {
+        "$value": {
+          "fontFamily": "{semantic.font.heading}",
+          "fontSize": "{semantic.text.2xl}",
+          "fontWeight": "{semantic.font-weight.semibold}",
+          "lineHeight": "{semantic.leading.snug}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "title": {
+        "$value": {
+          "fontFamily": "{semantic.font.heading}",
+          "fontSize": "{semantic.text.xl}",
+          "fontWeight": "{semantic.font-weight.semibold}",
+          "lineHeight": "{semantic.leading.snug}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "body-lg": {
+        "$value": {
+          "fontFamily": "{semantic.font.body}",
+          "fontSize": "{semantic.text.lg}",
+          "fontWeight": "{semantic.font-weight.regular}",
+          "lineHeight": "{semantic.leading.relaxed}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "body": {
+        "$value": {
+          "fontFamily": "{semantic.font.body}",
+          "fontSize": "{semantic.text.base}",
+          "fontWeight": "{semantic.font-weight.regular}",
+          "lineHeight": "{semantic.leading.normal}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "body-sm": {
+        "$value": {
+          "fontFamily": "{semantic.font.body}",
+          "fontSize": "{semantic.text.sm}",
+          "fontWeight": "{semantic.font-weight.regular}",
+          "lineHeight": "{semantic.leading.normal}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "label": {
+        "$value": {
+          "fontFamily": "{semantic.font.body}",
+          "fontSize": "{semantic.text.sm}",
+          "fontWeight": "{semantic.font-weight.medium}",
+          "lineHeight": "{semantic.leading.snug}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "caption": {
+        "$value": {
+          "fontFamily": "{semantic.font.body}",
+          "fontSize": "{semantic.text.xs}",
+          "fontWeight": "{semantic.font-weight.regular}",
+          "lineHeight": "{semantic.leading.normal}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "code": {
+        "$value": {
+          "fontFamily": "{semantic.font.mono}",
+          "fontSize": "{semantic.text.sm}",
+          "fontWeight": "{semantic.font-weight.regular}",
+          "lineHeight": "{semantic.leading.normal}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-004",
+          "brief": [
+            "AUD-1",
+            "AUD-2"
+          ]
+        }
+      }
+    },
+    "shadow": {
+      "$type": "shadow",
+      "raised": {
+        "$value": [
+          {
+            "color": "{primitive.color.alpha.shadow-8}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": "{primitive.color.alpha.shadow-8}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Cards and anything sitting slightly above the page."
+      },
+      "overlay": {
+        "$value": [
+          {
+            "color": "{primitive.color.alpha.shadow-8}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 12,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": "{primitive.color.alpha.shadow-16}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 16,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 40,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Menus, popovers, dialogs."
+      },
+      "focus": {
+        "$value": [
+          {
+            "color": "{semantic.color.surface.$root}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 0,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 2.0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": "{semantic.color.focus.ring}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 0,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 4.0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": "{semantic.color.focus.glow}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 12,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 4.0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Keyboard focus. Pair with `outline: 2px solid transparent` so it still shows in Windows High Contrast."
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-007",
+          "brief": [
+            "BRD-5",
+            "TEC-5"
+          ]
+        }
+      }
+    },
+    "duration": {
+      "$type": "duration",
+      "instant": {
+        "$value": "{primitive.duration.50}"
+      },
+      "fast": {
+        "$value": "{primitive.duration.150}",
+        "$description": "Hovers, presses, small state changes."
+      },
+      "base": {
+        "$value": "{primitive.duration.250}",
+        "$description": "Menus, tooltips, expanding panels.",
+        "$extensions": {
+          "laser": {
+            "reducedMotion": "{primitive.duration.100}"
+          }
+        }
+      },
+      "slow": {
+        "$value": "{primitive.duration.400}",
+        "$description": "Dialogs, page-level transitions.",
+        "$extensions": {
+          "laser": {
+            "reducedMotion": "{primitive.duration.100}"
+          }
+        }
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-008",
+          "brief": [
+            "BRD-1"
+          ]
+        }
+      }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": "{primitive.easing.standard}"
+      },
+      "enter": {
+        "$value": "{primitive.easing.spring-soft}",
+        "$extensions": {
+          "laser": {
+            "reducedMotion": "{primitive.easing.decelerate}"
+          }
+        }
+      },
+      "exit": {
+        "$value": "{primitive.easing.accelerate}"
+      },
+      "emphasis": {
+        "$value": "{primitive.easing.spring}",
+        "$description": "Signature motion for key moments.",
+        "$extensions": {
+          "laser": {
+            "reducedMotion": "{primitive.easing.standard}"
+          }
+        }
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-008",
+          "brief": [
+            "BRD-1",
+            "BRD-5"
+          ]
+        }
+      }
+    },
+    "z": {
+      "$type": "number",
+      "$description": "Stacking order. Use these instead of random z-index numbers.",
+      "base": {
+        "$value": 0
+      },
+      "raised": {
+        "$value": 10
+      },
+      "sticky": {
+        "$value": 100
+      },
+      "dropdown": {
+        "$value": 1000
+      },
+      "overlay": {
+        "$value": 1100
+      },
+      "modal": {
+        "$value": 1200
+      },
+      "toast": {
+        "$value": 1300
+      },
+      "tooltip": {
+        "$value": 1400
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-005",
+          "brief": [
+            "TEC-1"
+          ]
+        }
+      }
+    },
+    "breakpoint": {
+      "$type": "dimension",
+      "$description": "Mobile-first min-widths.",
+      "$extensions": {
+        "laser": {
+          "literal": "Layout breakpoints are fixed layout values, not part of a scale.",
+          "decision": "D-005",
+          "brief": [
+            "AUD-2"
+          ]
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 40,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 48,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 64,
+          "unit": "rem"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 80,
+          "unit": "rem"
+        }
+      }
+    }
+  },
+  "component": {
+    "button": {
+      "$description": "Button tokens. Alias semantic tokens only.",
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.control}"
+      },
+      "height": {
+        "$type": "dimension",
+        "sm": {
+          "$value": "{semantic.size.control.sm}"
+        },
+        "md": {
+          "$value": "{semantic.size.control.md}"
+        },
+        "lg": {
+          "$value": "{semantic.size.control.lg}"
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "sm": {
+          "$value": "{semantic.space.inline.md}"
+        },
+        "md": {
+          "$value": "{semantic.space.inset.md}"
+        },
+        "lg": {
+          "$value": "{semantic.space.inset.lg}"
+        }
+      },
+      "font": {
+        "$type": "typography",
+        "$value": "{semantic.typography.label}"
+      },
+      "primary": {
+        "$type": "color",
+        "bg": {
+          "$value": "{semantic.color.action.primary.$root}"
+        },
+        "bg-hover": {
+          "$value": "{semantic.color.action.primary.hover}"
+        },
+        "bg-active": {
+          "$value": "{semantic.color.action.primary.active}"
+        },
+        "fg": {
+          "$value": "{semantic.color.content.on-action}"
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "bg": {
+          "$value": "{semantic.color.action.secondary.$root}"
+        },
+        "bg-hover": {
+          "$value": "{semantic.color.action.secondary.hover}"
+        },
+        "bg-active": {
+          "$value": "{semantic.color.action.secondary.active}"
+        },
+        "fg": {
+          "$value": "{semantic.color.content.$root}"
+        }
+      },
+      "ghost": {
+        "$type": "color",
+        "bg-hover": {
+          "$value": "{semantic.color.action.primary.subtle}"
+        },
+        "bg-active": {
+          "$value": "{semantic.color.action.primary.subtle-hover}"
+        },
+        "fg": {
+          "$value": "{semantic.color.content.link}"
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "bg": {
+          "$value": "{semantic.color.action.danger.$root}"
+        },
+        "bg-hover": {
+          "$value": "{semantic.color.action.danger.hover}"
+        },
+        "bg-active": {
+          "$value": "{semantic.color.action.danger.active}"
+        },
+        "fg": {
+          "$value": "{semantic.color.content.on-danger}"
+        }
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-009",
+          "brief": [
+            "TASK-1"
+          ]
+        }
+      }
+    },
+    "input": {
+      "$description": "Text input, select and textarea tokens.",
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.control}"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{semantic.size.control.md}"
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{semantic.space.inset.sm}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.$root}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.content.$root}"
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{semantic.color.content.muted}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{semantic.color.line.strong}"
+      },
+      "border-hover": {
+        "$type": "color",
+        "$value": "{semantic.color.content.muted}"
+      },
+      "border-invalid": {
+        "$type": "color",
+        "$value": "{semantic.color.status.danger.fg}"
+      },
+      "bg-disabled": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.sunken}"
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-009",
+          "brief": [
+            "TASK-1"
+          ]
+        }
+      }
+    },
+    "card": {
+      "$description": "Card container tokens.",
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.raised}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{semantic.color.line.subtle}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.container}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{semantic.shadow.raised}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{semantic.space.inset.lg}"
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-009",
+          "brief": [
+            "TASK-2"
+          ]
+        }
+      }
+    },
+    "message": {
+      "$description": "Chat message tokens.",
+      "user": {
+        "bg": {
+          "$type": "color",
+          "$value": "{semantic.color.action.primary.subtle}"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{semantic.color.content.$root}"
+        }
+      },
+      "assistant": {
+        "bg": {
+          "$type": "color",
+          "$value": "{semantic.color.surface.$root}"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{semantic.color.content.$root}"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.container}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{semantic.space.stack.lg}"
+      },
+      "measure": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "laser": {
+            "literal": "Reading measure in rem, about 70 characters."
+          }
+        }
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-010",
+          "brief": [
+            "PRD-3",
+            "TASK-3"
+          ]
+        }
+      }
+    },
+    "prompt": {
+      "$description": "Prompt input tokens.",
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.raised}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{semantic.color.line.strong}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.container}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{semantic.shadow.raised}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{semantic.space.inset.md}"
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-010",
+          "brief": [
+            "PRD-3",
+            "TASK-3"
+          ]
+        }
+      }
+    },
+    "citation": {
+      "$description": "Source chip tokens. Background is surface.raised because the link color is verified against surface, canvas and raised; on surface.sunken it measured 4.38:1 and failed.",
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.raised}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.content.link}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.pill}"
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-010",
+          "brief": [
+            "PRD-3",
+            "TASK-3"
+          ]
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{semantic.color.line.$root}"
+      }
+    },
+    "step": {
+      "$description": "Agent step tokens. Each state carries an icon plus text, never color alone.",
+      "running": {
+        "fg": {
+          "$type": "color",
+          "$value": "{semantic.color.status.info.fg}"
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{semantic.color.status.info.bg}"
+        }
+      },
+      "done": {
+        "fg": {
+          "$type": "color",
+          "$value": "{semantic.color.status.success.fg}"
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{semantic.color.status.success.bg}"
+        }
+      },
+      "failed": {
+        "fg": {
+          "$type": "color",
+          "$value": "{semantic.color.status.danger.fg}"
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{semantic.color.status.danger.bg}"
+        }
+      },
+      "waiting": {
+        "fg": {
+          "$type": "color",
+          "$value": "{semantic.color.status.warning.fg}"
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{semantic.color.status.warning.bg}"
+        }
+      },
+      "$extensions": {
+        "laser": {
+          "decision": "D-010",
+          "brief": [
+            "PRD-3",
+            "TASK-3"
+          ]
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "laser": {
+      "system": "Pebble",
+      "version": "0.1.0",
+      "prefix": "",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "defaultTheme": "light",
+      "generatedBy": "scaffold_tokens.py",
+      "contrastPairs": [
+        {
+          "fg": "semantic.color.content.$root",
+          "bg": "semantic.color.surface.$root",
+          "min": 4.5,
+          "label": "body text on surface.$root"
+        },
+        {
+          "fg": "semantic.color.content.$root",
+          "bg": "semantic.color.surface.canvas",
+          "min": 4.5,
+          "label": "body text on surface.canvas"
+        },
+        {
+          "fg": "semantic.color.content.$root",
+          "bg": "semantic.color.surface.raised",
+          "min": 4.5,
+          "label": "body text on surface.raised"
+        },
+        {
+          "fg": "semantic.color.content.$root",
+          "bg": "semantic.color.surface.sunken",
+          "min": 4.5,
+          "label": "body text on surface.sunken"
+        },
+        {
+          "fg": "semantic.color.content.secondary",
+          "bg": "semantic.color.surface.$root",
+          "min": 4.5,
+          "label": "content.secondary on surface.$root"
+        },
+        {
+          "fg": "semantic.color.content.secondary",
+          "bg": "semantic.color.surface.canvas",
+          "min": 4.5,
+          "label": "content.secondary on surface.canvas"
+        },
+        {
+          "fg": "semantic.color.content.secondary",
+          "bg": "semantic.color.surface.raised",
+          "min": 4.5,
+          "label": "content.secondary on surface.raised"
+        },
+        {
+          "fg": "semantic.color.content.muted",
+          "bg": "semantic.color.surface.$root",
+          "min": 4.5,
+          "label": "content.muted on surface.$root"
+        },
+        {
+          "fg": "semantic.color.content.muted",
+          "bg": "semantic.color.surface.canvas",
+          "min": 4.5,
+          "label": "content.muted on surface.canvas"
+        },
+        {
+          "fg": "semantic.color.content.muted",
+          "bg": "semantic.color.surface.raised",
+          "min": 4.5,
+          "label": "content.muted on surface.raised"
+        },
+        {
+          "fg": "semantic.color.content.link",
+          "bg": "semantic.color.surface.$root",
+          "min": 4.5,
+          "label": "content.link on surface.$root"
+        },
+        {
+          "fg": "semantic.color.content.link",
+          "bg": "semantic.color.surface.canvas",
+          "min": 4.5,
+          "label": "content.link on surface.canvas"
+        },
+        {
+          "fg": "semantic.color.content.link",
+          "bg": "semantic.color.surface.raised",
+          "min": 4.5,
+          "label": "content.link on surface.raised"
+        },
+        {
+          "fg": "semantic.color.content.on-action",
+          "bg": "semantic.color.action.primary.$root",
+          "min": 4.5,
+          "label": "primary button text ($root)"
+        },
+        {
+          "fg": "semantic.color.content.on-danger",
+          "bg": "semantic.color.action.danger.$root",
+          "min": 4.5,
+          "label": "danger button text ($root)"
+        },
+        {
+          "fg": "semantic.color.content.on-action",
+          "bg": "semantic.color.action.primary.hover",
+          "min": 4.5,
+          "label": "primary button text (hover)"
+        },
+        {
+          "fg": "semantic.color.content.on-danger",
+          "bg": "semantic.color.action.danger.hover",
+          "min": 4.5,
+          "label": "danger button text (hover)"
+        },
+        {
+          "fg": "semantic.color.content.on-action",
+          "bg": "semantic.color.action.primary.active",
+          "min": 4.5,
+          "label": "primary button text (active)"
+        },
+        {
+          "fg": "semantic.color.content.on-danger",
+          "bg": "semantic.color.action.danger.active",
+          "min": 4.5,
+          "label": "danger button text (active)"
+        },
+        {
+          "fg": "semantic.color.content.$root",
+          "bg": "semantic.color.action.secondary.$root",
+          "min": 4.5,
+          "label": "secondary button text ($root)"
+        },
+        {
+          "fg": "semantic.color.content.$root",
+          "bg": "semantic.color.action.secondary.hover",
+          "min": 4.5,
+          "label": "secondary button text (hover)"
+        },
+        {
+          "fg": "semantic.color.content.inverse",
+          "bg": "semantic.color.surface.inverse",
+          "min": 4.5,
+          "label": "inverse text (tooltips, toasts)"
+        },
+        {
+          "fg": "semantic.color.status.success.fg",
+          "bg": "semantic.color.status.success.bg",
+          "min": 4.5,
+          "label": "success text on success background"
+        },
+        {
+          "fg": "semantic.color.status.success.fg",
+          "bg": "semantic.color.surface.$root",
+          "min": 4.5,
+          "label": "success text on surface"
+        },
+        {
+          "fg": "semantic.color.status.warning.fg",
+          "bg": "semantic.color.status.warning.bg",
+          "min": 4.5,
+          "label": "warning text on warning background"
+        },
+        {
+          "fg": "semantic.color.status.warning.fg",
+          "bg": "semantic.color.surface.$root",
+          "min": 4.5,
+          "label": "warning text on surface"
+        },
+        {
+          "fg": "semantic.color.status.danger.fg",
+          "bg": "semantic.color.status.danger.bg",
+          "min": 4.5,
+          "label": "danger text on danger background"
+        },
+        {
+          "fg": "semantic.color.status.danger.fg",
+          "bg": "semantic.color.surface.$root",
+          "min": 4.5,
+          "label": "danger text on surface"
+        },
+        {
+          "fg": "semantic.color.status.info.fg",
+          "bg": "semantic.color.status.info.bg",
+          "min": 4.5,
+          "label": "info text on info background"
+        },
+        {
+          "fg": "semantic.color.status.info.fg",
+          "bg": "semantic.color.surface.$root",
+          "min": 4.5,
+          "label": "info text on surface"
+        },
+        {
+          "fg": "semantic.color.line.strong",
+          "bg": "semantic.color.surface.$root",
+          "min": 3,
+          "label": "input borders on surface.$root (WCAG 1.4.11)"
+        },
+        {
+          "fg": "semantic.color.focus.ring",
+          "bg": "semantic.color.surface.$root",
+          "min": 3,
+          "label": "focus indicator on surface.$root (WCAG 1.4.11)"
+        },
+        {
+          "fg": "semantic.color.line.strong",
+          "bg": "semantic.color.surface.canvas",
+          "min": 3,
+          "label": "input borders on surface.canvas (WCAG 1.4.11)"
+        },
+        {
+          "fg": "semantic.color.focus.ring",
+          "bg": "semantic.color.surface.canvas",
+          "min": 3,
+          "label": "focus indicator on surface.canvas (WCAG 1.4.11)"
+        },
+        {
+          "fg": "semantic.color.line.strong",
+          "bg": "semantic.color.surface.raised",
+          "min": 3,
+          "label": "input borders on surface.raised (WCAG 1.4.11)"
+        },
+        {
+          "fg": "semantic.color.focus.ring",
+          "bg": "semantic.color.surface.raised",
+          "min": 3,
+          "label": "focus indicator on surface.raised (WCAG 1.4.11)"
+        },
+        {
+          "fg": "component.message.user.fg",
+          "bg": "component.message.user.bg",
+          "min": 4.5,
+          "label": "user message text"
+        },
+        {
+          "fg": "component.message.assistant.fg",
+          "bg": "component.message.assistant.bg",
+          "min": 4.5,
+          "label": "assistant message text"
+        },
+        {
+          "fg": "component.citation.fg",
+          "bg": "component.citation.bg",
+          "min": 4.5,
+          "label": "citation chip text"
+        },
+        {
+          "fg": "component.step.running.fg",
+          "bg": "component.step.running.bg",
+          "min": 4.5,
+          "label": "agent step running"
+        },
+        {
+          "fg": "component.step.done.fg",
+          "bg": "component.step.done.bg",
+          "min": 4.5,
+          "label": "agent step done"
+        },
+        {
+          "fg": "component.step.failed.fg",
+          "bg": "component.step.failed.bg",
+          "min": 4.5,
+          "label": "agent step failed"
+        },
+        {
+          "fg": "component.step.waiting.fg",
+          "bg": "component.step.waiting.bg",
+          "min": 4.5,
+          "label": "agent step waiting"
+        }
+      ],
+      "assumed": [
+        "color.status.success = oklch(0.6 0.17 150.0) (default hue)",
+        "color.status.warning = oklch(0.6 0.17 70.0) (default hue)",
+        "color.status.danger = oklch(0.6 0.21 27.0) (default hue)",
+        "color.status.info = oklch(0.6 0.16 245.0) (default hue)"
+      ]
+    }
+  }
+}

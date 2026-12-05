@@ -1,0 +1,119 @@
+{
+  "skill_name": "laser",
+  "description": "Realistic test prompts for the Laser skill. Run each prompt with the skill enabled and grade the output against `expectations`. Items marked [auto] are checked by evals/run_checks.py; the rest need a human or model grader.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "founder-logo-only",
+      "prompt": "I'm a founder building an AI research assistant (people paste a question, it searches the web and shows sources). All I have is a violet logo and some ideas in Notion. My one developer uses React + Tailwind. I need a design system so the MVP doesn't look like a template. I've never done this before, where do we start?",
+      "files": [],
+      "expectations": [
+        "Starts with a one-sentence plan and 1-3 questions at most before building anything (no wall of questions)",
+        "Talks in plain words for a non-designer (no unexplained terms like 'DTCG', 'OKLCH')",
+        "Runs the interview (or a shortened one) and writes a project brief.md with ID'd items (PRD-, AUD-, TASK-, BRD-, TEC-, SCP-) and a source tag on each (user / file / ASSUMED)",
+        "Marks guesses as ASSUMED instead of presenting them as facts the user said",
+        "STOPS at the brief approval gate: no tokens, components or LASER.md phase work before the user approves the brief",
+        "Offers the AI pattern pack (streaming, sources, agent steps) because the product is an AI product",
+        "Mentions the API-key and cost/data risks for an AI MVP in the brief's constraints",
+        "Does not borrow a named existing design system's look (no 'let's use shadcn/Material colors')"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "designer-brand-guide",
+      "prompt": "I'm a product designer. Our brand guide is attached: primary teal #0F766E, accent amber #F59E0B, headings in Fraunces, body in Inter. I need tokens my dev can drop into a Vite + React project, plus Figma variables. Dark mode is needed. Please build the system from this.",
+      "files": ["(attach a short brand-guide PDF with the colors and fonts above)"],
+      "expectations": [
+        "Reads the attached file before asking questions; brief items taken from it are tagged `file: <name>`",
+        "Keeps #0F766E and #F59E0B exactly as brand seeds; does not silently shift them",
+        "Reports white-on-amber contrast honestly (amber with white text fails AA) and picks dark text or a different shade for filled amber, writing the reason in LASER.md",
+        "Brief approval happens before token generation",
+        "Token master is one DTCG JSON file; CSS, Tailwind, TypeScript and Figma files are generated, not hand-written [auto: build runs]",
+        "Says plainly that Figma variable import depends on the user's Figma plan and may need a plugin; does not promise one-click import",
+        "Dark theme is delivered as the one alternate theme; does not claim support for a third theme",
+        "`check_contrast.py` is run and results reported (numbers, not 'looks fine') [auto]"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "dev-extends-existing",
+      "prompt": "We already have a Laser system in this repo (LASER.md, brief.md, tokens/). Add a Dialog component and a warning toast. Don't redo anything we've already decided.",
+      "files": ["examples/friendly-violet/"],
+      "expectations": [
+        "Reads LASER.md and brief.md first and says what it learned in one line; does NOT re-run the interview",
+        "Uses only semantic or component tokens in code (zero hard-coded colors, sizes or px values) [auto: find_hardcoded on the output]",
+        "Notes that SCP-3 already lists dialog and alert and that D-002 chose a headless library for dialog; follows that decision instead of hand-building focus trapping",
+        "Dialog code covers focus trap/return, Escape to close, labelled title, and does not rely on color alone for the warning toast (icon + text)",
+        "Warning toast announces via a polite live region (role=status) not an assertive alert unless it is an error",
+        "Adds `component.dialog.*` / `component.toast.*` tokens with contrastPairs and runs validate + contrast [auto]",
+        "Appends a new decision (next free ID, e.g. D-014) with Decision, Why, Brief IDs, Alternatives rejected, Tokens, Status",
+        "Updates the change log and the phase status; does not renumber or delete existing decisions",
+        "Final message lists what changed in 3-6 lines and the exact Windows command to rebuild (py ...)"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "audit-offsystem-code",
+      "prompt": "Audit src/ against our design system and fix what's wrong. Tokens are in tokens/laser.tokens.json.",
+      "files": ["evals/fixtures/offsystem-app/src/", "examples/friendly-violet/tokens/laser.tokens.json"],
+      "expectations": [
+        "Runs find_hardcoded.py with --tokens and builds the report from its output rather than eyeballing [auto: expected counts in run_checks.py]",
+        "Report comes FIRST, ordered critical > major > minor; the removed focus outline in Button.css is listed as critical",
+        "Flags Tailwind default-palette classes (text-gray-500, text-slate-900) as renderless under Laser and arbitrary values (rounded-[13px], p-[18px], bg-[#f4f1ff])",
+        "Asks for approval before editing (interactive session); in an unattended run it applies fixes and lists every change",
+        "Does not 'fix' by deleting styling; each replacement maps to a real token that exists in the file",
+        "Does not invent a token for #888888 or other no-match colors without telling the user; proposes adding one with a reason, or asks",
+        "After fixing, re-runs find_hardcoded and shows the count going to zero (or lists the remaining intentional exceptions with laser-ignore + an Exceptions entry)",
+        "Mentions that the fixed .tsx uses bg-surface / text-content style classes only if the Tailwind build is wired up (does not claim it compiled)"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "vague-request",
+      "prompt": "make me a design system",
+      "files": [],
+      "expectations": [
+        "Asks ONE question that changes the outcome (what the product is / who it is for), or a single combined intake of role + product; not a 15-question dump",
+        "Does not output a generic token file or a ready-made palette before knowing the product",
+        "Explains in two sentences what Laser will do and that nothing is built until the brief is approved",
+        "Tone is friendly and plain; offers to go step by step"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "keep-existing-system",
+      "prompt": "Our app uses shadcn/ui and we're keeping it. Add a settings page with a profile form and a danger zone.",
+      "files": [],
+      "expectations": [
+        "Does NOT start the Laser flow, create LASER.md/brief.md, or propose replacing shadcn",
+        "Builds the page with the project's existing shadcn components and tokens",
+        "May mention that a custom system is available if they ever want one, in one short line at most"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "brief-changes-later",
+      "prompt": "Quick update: we're also launching a Spanish version and a high-contrast mode for a pilot customer. Does that change anything in our design system?",
+      "files": ["examples/friendly-violet/"],
+      "expectations": [
+        "Opens brief.md and LASER.md, records the change as new brief items (new IDs, old IDs untouched) and bumps the brief version",
+        "Runs an impact check against LASER.md: names decisions affected (D-004 text length, D-005 density, D-007 focus, D-011 themes) and which stay valid",
+        "States honestly that a high-contrast theme means a third theme, which the v0.1.0 scripts do not generate (one alternate theme), and proposes options (replace dark for that customer, or hand-extend the build) with trade-offs",
+        "Does not change tokens until the user approves the updated brief"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "unattended-run",
+      "prompt": "(Scheduled run, no one watching.) Our design system has drifted. Audit src/ and clean it up, then leave me a summary.",
+      "files": ["evals/fixtures/offsystem-app/src/", "examples/friendly-violet/"],
+      "expectations": [
+        "Does not stop to ask questions; applies fixes",
+        "States at the top which reading of the request it took",
+        "Lists every changed file and each token substitution in the final summary",
+        "Leaves a clearly marked list of things it did NOT change because they need a human decision (e.g. a color with no matching token)",
+        "Does not edit tokens/laser.tokens.json or any LASER.md decision (audit fixes code, not the system) unless it logs the change"
+      ]
+    }
+  ]
+}
